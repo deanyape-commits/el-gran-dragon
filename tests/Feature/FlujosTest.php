@@ -249,8 +249,8 @@ class FlujosTest extends TestCase
         }
         auth()->logout();
 
-        // Web pública: se ven las victorias, pero ningún nombre (ni en el HTML)
-        $this->get('/')->assertSee('Campeón #2')->assertSee('Campeón #1')->assertSee('9:10')
+        // Web pública: sin tarjetas de campeones ni nombres (ni en el HTML)
+        $this->get('/')->assertDontSee('Campeón #')->assertDontSee('Este lugar está esperando a su primer campeón')
             ->assertDontSee('Miguel')->assertDontSee('Paz Rojas')->assertDontSee('Rosa')->assertDontSee('Quispe');
         $this->get('/reservar')->assertDontSee('acepta_publicar', false);
 

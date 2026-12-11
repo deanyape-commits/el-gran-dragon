@@ -311,21 +311,8 @@
             </div>
         </div>
 
-        @if ($salon->isNotEmpty())
-            <div class="ganadores">
-                @foreach ($salon as $i => $g)
-                    <div class="ganador reveal" style="--delay:{{ $i * 70 }}ms">
-                        <span class="medalla"><i class="ti ti-trophy"></i></span>
-                        <b>Campeón #{{ $g['numero'] }}</b>
-                        <span class="g-reto">{{ $g['reto'] }}</span>
-                        <span class="g-meta">
-                            @if ($g['tiempo'])<i class="ti ti-stopwatch"></i> {{ $g['tiempo'] }} · @endif
-                            {{ $g['mes'] }}
-                        </span>
-                    </div>
-                @endforeach
-            </div>
-        @else
+        {{-- Las tarjetas "Campeón #N" se quitaron a pedido del cliente; solo se muestra el aviso mientras no haya ganadores --}}
+        @if ($salon->isEmpty())
             <div class="salon-vacio reveal">
                 <i class="ti ti-crown"></i>
                 <h3>Este lugar está esperando a su primer campeón</h3>
