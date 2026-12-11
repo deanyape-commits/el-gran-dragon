@@ -1,0 +1,245 @@
+/* =========================================================
+   TEMA: oscuro con fuego
+   ========================================================= */
+:root{
+  color-scheme: dark;
+  --bg:#0e0c0b;
+  --bg-alt:#171311;
+  --card:#1f1a17;
+  --card-border:#2e2622;
+  --text:#f4efe9;
+  --muted:#b5aaa0;
+  --accent:#ff7a00;
+  --accent-2:#e3161b;
+  --accent-text:#ffffff;
+  --hero-bg: radial-gradient(ellipse at 70% 40%, rgba(255,90,0,.28), transparent 55%),
+             radial-gradient(ellipse at 20% 90%, rgba(227,22,27,.22), transparent 50%),
+             linear-gradient(180deg,#0e0c0b 0%,#15100d 100%);
+  --nav-bg: rgba(14,12,11,.85);
+  --price-bg:#2a201b;
+  --chip-bg:rgba(255,122,0,.12);
+  --chip-text:#ffb066;
+  --section-title:#ffffff;
+  --strip-bg: linear-gradient(90deg,#e3161b,#ff7a00);
+  --input-bg:#141110;
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:background .3s,color .3s}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:min(1180px,92%);margin-inline:auto}
+.display{font-family:'Bebas Neue',sans-serif;letter-spacing:.02em;line-height:.95}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.6rem;border-radius:999px;font-weight:700;font-size:.95rem;border:2px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:var(--accent-text);box-shadow:0 8px 24px -8px var(--accent)}
+.btn-ghost{border-color:currentColor;background:transparent}
+.chip{display:inline-flex;align-items:center;gap:.35rem;background:var(--chip-bg);color:var(--chip-text);font-weight:600;font-size:.78rem;padding:.3rem .8rem;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+section{padding:90px 0}
+.section-head{text-align:center;margin-bottom:48px}
+.section-head h2{font-family:'Bebas Neue';font-size:clamp(2.6rem,5vw,3.8rem);color:var(--section-title);margin:.4rem 0 .3rem}
+.section-head p{color:var(--muted);max-width:620px;margin-inline:auto}
+
+
+/* ---------- Nav ---------- */
+nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--card-border)}
+nav .container{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{display:flex;align-items:center;gap:.7rem}
+.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.brand small{display:block;font-family:'Bebas Neue';font-size:.95rem;color:var(--accent-2);letter-spacing:.12em;line-height:1}
+.brand strong{font-family:'Bebas Neue';font-size:1.7rem;color:var(--accent);line-height:1}
+.nav-links{display:flex;gap:2rem;font-weight:500;font-size:.95rem}
+.nav-links a{opacity:.85}
+.nav-links a:hover,.nav-links a.active{opacity:1;color:var(--accent)}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--hero-bg);padding:70px 0 110px;position:relative;overflow:hidden}
+.hero .container{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}
+.hero h1{font-size:clamp(3.4rem,8vw,6.6rem);margin:.8rem 0 1rem}
+.hero h1 .fire{background:linear-gradient(90deg,#ff7a00,#e3161b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.1rem;color:var(--muted);max-width:520px}
+.hero .cta{display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap}
+.hero-stats{display:flex;gap:2.2rem;margin-top:2.6rem}
+.hero-stats div strong{font-family:'Bebas Neue';font-size:2.4rem;color:var(--accent);display:block;line-height:1}
+.hero-stats div span{font-size:.82rem;color:var(--muted)}
+.hero-visual{position:relative;display:flex;justify-content:center}
+.hero-visual .logo-big{width:min(420px,90%);border-radius:50%;aspect-ratio:1;object-fit:cover;box-shadow:0 0 90px rgba(255,90,0,.35)}
+.badge-premio{position:absolute;bottom:6%;right:4%;background:var(--accent-2);color:#fff;border-radius:18px;padding:.8rem 1.2rem;text-align:center;transform:rotate(-6deg);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.badge-premio small{display:block;font-weight:600;font-size:.75rem;text-transform:uppercase}
+.badge-premio b{font-family:'Bebas Neue';font-size:2.2rem;line-height:1}
+
+/* ---------- Franja info ---------- */
+.strip{background:var(--strip-bg);color:#fff;padding:18px 0}
+.strip .container{display:flex;justify-content:space-around;flex-wrap:wrap;gap:1rem;font-weight:600}
+.strip span{display:inline-flex;align-items:center;gap:.4rem}
+.strip span i{font-size:1.3rem}
+.strip span b{font-family:'Bebas Neue';font-size:1.3rem;letter-spacing:.04em;margin-right:.4rem}
+
+/* ---------- Retos ---------- */
+.retos-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.reto{background:var(--card);border:1px solid var(--card-border);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.reto:hover{transform:translateY(-6px);box-shadow:0 20px 40px -15px rgba(255,100,0,.45)}
+.reto .img{aspect-ratio:4/3.4;overflow:hidden;position:relative}
+.reto .img img{width:100%;height:100%;object-fit:cover}
+.reto .img .tag{position:absolute;top:12px;left:12px;background:var(--accent-2);color:#fff;font-size:.72rem;font-weight:700;padding:.25rem .7rem;border-radius:999px;text-transform:uppercase}
+.reto .body{padding:20px;display:flex;flex-direction:column;gap:.8rem;flex:1}
+.reto h3{font-family:'Bebas Neue';font-size:1.9rem;line-height:1}
+.reto .meta{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;font-size:.82rem}
+.reto .meta div{background:var(--price-bg);border-radius:10px;padding:.5rem .7rem}
+.reto .meta small{display:block;color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em}
+.reto .meta b{font-size:.95rem}
+.reto .premio{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:.8rem;border-top:1px dashed var(--card-border)}
+.reto .premio span{font-size:.78rem;color:var(--muted);text-transform:uppercase}
+.reto .premio b{font-family:'Bebas Neue';font-size:2rem;color:var(--accent);line-height:1}
+.reto .btn{justify-content:center;padding:.7rem}
+
+/* ---------- Cómo reservar ---------- */
+.como{background:var(--bg-alt)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--card-border);border-radius:20px;padding:28px 22px;position:relative}
+.step::before{counter-increment:s;content:counter(s);font-family:'Bebas Neue';font-size:3.4rem;color:var(--accent);line-height:1;display:block;margin-bottom:.4rem}
+.step h4{font-size:1.05rem;margin-bottom:.3rem}
+.step p{font-size:.88rem;color:var(--muted)}
+.pago{margin-top:34px;display:flex;align-items:center;justify-content:center;gap:1.2rem;flex-wrap:wrap;background:var(--card);border:1px solid var(--card-border);border-radius:20px;padding:20px}
+.pago .pill{font-weight:800;padding:.45rem 1rem;border-radius:10px;color:#fff}
+.pago .yape{background:#742284}.pago .plin{background:#00b4c5}
+.pago .num{font-family:'Bebas Neue';font-size:2rem;color:var(--accent)}
+
+/* ---------- Formulario reserva ---------- */
+.reserva-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:start}
+.reserva-info h2{font-family:'Bebas Neue';font-size:3.4rem;line-height:1;margin:.5rem 0 1rem;color:var(--section-title)}
+.reserva-info ul{list-style:none;display:grid;gap:.8rem;margin-top:1.4rem}
+.reserva-info li{display:flex;gap:.7rem;color:var(--muted);font-size:.95rem}
+.reserva-info li i{color:var(--accent);font-size:1.25rem;line-height:1.4}
+.link{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.form{background:var(--card);border:1px solid var(--card-border);border-radius:24px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form .full{grid-column:1/-1}
+.form label{font-size:.8rem;font-weight:600;display:block;margin-bottom:.35rem}
+.form input,.form select{width:100%;padding:.8rem 1rem;border-radius:12px;border:1px solid var(--card-border);background:var(--input-bg);color:var(--text);font:inherit;font-size:.92rem}
+.upload{border:2px dashed var(--card-border);border-radius:14px;padding:22px;text-align:center;color:var(--muted);font-size:.88rem}
+.upload b{color:var(--accent)}
+.upload i{display:block;font-size:2rem;color:var(--accent);margin-bottom:.3rem}
+.checks{display:grid;gap:.6rem}
+.form label.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;font-size:.82rem;color:var(--muted);margin:0}
+.form label.check input{width:auto;margin-top:.25rem;accent-color:var(--accent)}
+.resumen{display:flex;justify-content:space-between;align-items:center;background:var(--price-bg);border-radius:14px;padding:14px 18px}
+.resumen b{font-family:'Bebas Neue';font-size:2rem;color:var(--accent);line-height:1}
+.form .btn{justify-content:center;width:100%}
+
+/* ---------- Carta ---------- */
+.carta-tabs{display:flex;justify-content:center;gap:.6rem;margin-bottom:34px;flex-wrap:wrap}
+.carta-tabs button{border:1px solid var(--card-border);background:var(--card);color:var(--text);padding:.55rem 1.2rem;border-radius:999px;font:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
+.carta-tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.carta-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px}
+.plato{display:flex;gap:16px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--card-border)}
+.plato .ph{width:76px;height:76px;border-radius:16px;background:var(--price-bg);display:grid;place-items:center;font-size:2.1rem;color:var(--accent);flex-shrink:0}
+.plato h5{font-size:1rem}
+.plato p{font-size:.82rem;color:var(--muted)}
+.plato .precio{margin-left:auto;font-family:'Bebas Neue';font-size:1.6rem;color:var(--accent);white-space:nowrap}
+.aviso{margin-top:20px;text-align:center;font-size:.8rem;color:var(--muted);font-style:italic}
+
+/* ---------- Ubicación ---------- */
+.ubicacion{background:var(--bg-alt)}
+.ubi-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:24px}
+.ubi-card{background:var(--card);border:1px solid var(--card-border);border-radius:22px;padding:28px;display:grid;gap:1.2rem}
+.ubi-card h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:.2rem}
+.ubi-card p{font-size:.95rem}
+.mapa{border-radius:22px;min-height:320px;background:
+  linear-gradient(0deg,rgba(0,0,0,.25),rgba(0,0,0,.25)),
+  repeating-linear-gradient(0deg,transparent 0 38px,rgba(255,255,255,.06) 38px 40px),
+  repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.06) 38px 40px),#2a2420;
+  display:grid;place-items:center;color:#fff;text-align:center;font-weight:600}
+.mapa span{font-size:3rem;display:block;color:var(--accent)}
+
+
+/* ---------- Footer ---------- */
+footer{padding:60px 0 90px;border-top:1px solid var(--card-border);background:var(--bg-alt)}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1.2fr;gap:36px}
+.footer-desc{color:var(--muted);font-size:.88rem;margin:1rem 0 1.2rem;max-width:300px}
+footer h6{font-family:'Bebas Neue';font-size:1.3rem;letter-spacing:.05em;color:var(--accent);margin-bottom:.7rem}
+footer .footer-grid > div > a:not(.brand):not(.libro-badge){display:block;font-size:.88rem;padding:.25rem 0;opacity:.8}
+footer .footer-grid > div > a:hover{opacity:1;color:var(--accent)}
+.socials{display:flex;gap:.6rem}
+.socials a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--card-border);font-size:1.25rem;transition:background .2s,color .2s}
+.socials a:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.libro-badge{display:flex;gap:.8rem;align-items:center;border:2px solid var(--accent);border-radius:16px;padding:14px 16px;transition:background .2s}
+.libro-badge:hover{background:var(--chip-bg)}
+.libro-badge i{font-size:2.4rem;color:var(--accent)}
+.libro-badge b{display:block;font-size:.95rem}
+.libro-badge small{display:block;font-size:.72rem;color:var(--muted);line-height:1.3}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-top:40px;padding-top:22px;border-top:1px solid var(--card-border)}
+footer small{color:var(--muted)}
+
+.wa-float{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 25px rgba(0,0,0,.35);z-index:60;font-size:2rem}
+
+/* =========================================================
+   PÁGINAS LEGALES
+   ========================================================= */
+.legal-hero{background:var(--hero-bg);padding:60px 0 50px}
+.crumbs{font-size:.82rem;opacity:.75;display:flex;gap:.4rem;align-items:center}
+.crumbs a:hover{color:var(--accent)}
+.legal-hero h1{font-family:'Bebas Neue';font-size:clamp(2.8rem,6vw,4.4rem);line-height:1;margin:.6rem 0 .4rem}
+.legal-hero p{color:var(--muted);max-width:640px}
+.legal-layout{display:grid;grid-template-columns:240px 1fr;gap:48px;padding:56px 0 90px;align-items:start}
+.toc{position:sticky;top:100px;display:grid;gap:.2rem;font-size:.86rem}
+.toc b{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.4rem}
+.toc a{padding:.4rem .7rem;border-radius:8px;border-left:2px solid var(--card-border);opacity:.8}
+.toc a:hover{opacity:1;border-color:var(--accent);color:var(--accent)}
+.prose{max-width:760px}
+.prose h2{font-family:'Bebas Neue';font-size:2rem;letter-spacing:.02em;margin:2.2rem 0 .6rem;color:var(--section-title);scroll-margin-top:100px;display:flex;align-items:center;gap:.5rem}
+.prose h2 i{color:var(--accent);font-size:1.6rem}
+.prose h2:first-child{margin-top:0}
+.prose p,.prose li{color:var(--muted);font-size:.95rem}
+.prose p{margin-bottom:.8rem}
+.prose ul,.prose ol{padding-left:1.3rem;margin-bottom:1rem;display:grid;gap:.4rem}
+.prose strong{color:var(--text)}
+.prose table{width:100%;border-collapse:collapse;margin:.6rem 0 1.2rem;font-size:.88rem}
+.prose th,.prose td{border:1px solid var(--card-border);padding:.6rem .8rem;text-align:left}
+.prose th{background:var(--price-bg)}
+.callout{display:flex;gap:.8rem;background:var(--chip-bg);border:1px solid var(--card-border);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;margin:1rem 0 1.4rem;font-size:.88rem}
+.callout i{color:var(--accent);font-size:1.4rem;flex-shrink:0}
+.callout.draft{border-left-color:#eab308;background:rgba(234,179,8,.1)}
+.callout.draft i{color:#eab308}
+.confirmar{display:inline-block;background:rgba(234,179,8,.18);color:#a16207;font-size:.68rem;font-weight:700;text-transform:uppercase;padding:.1rem .45rem;border-radius:6px;vertical-align:middle;margin-left:.3rem}
+.confirmar{color:#facc15}
+.updated{font-size:.8rem;color:var(--muted);margin-top:2rem}
+
+/* Libro de reclamaciones */
+.lr-form{background:var(--card);border:1px solid var(--card-border);border-radius:24px;padding:32px;display:grid;gap:28px}
+.lr-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--card-border)}
+.lr-head .num{font-family:'Bebas Neue';font-size:1.6rem;color:var(--accent)}
+.lr-head p{margin:0;font-size:.85rem}
+.lr-section h3{display:flex;align-items:center;gap:.6rem;font-size:1rem;margin-bottom:14px}
+.lr-section h3 span{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:.8rem}
+.lr-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lr-grid .full{grid-column:1/-1}
+.lr-grid label{display:block;font-size:.78rem;font-weight:600;margin-bottom:.3rem}
+.lr-grid input,.lr-grid select,.lr-grid textarea{width:100%;padding:.75rem .95rem;border-radius:12px;border:1px solid var(--card-border);background:var(--input-bg);color:var(--text);font:inherit;font-size:.9rem}
+.lr-grid textarea{min-height:110px;resize:vertical}
+.tipo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tipo label{border:2px solid var(--card-border);border-radius:14px;padding:14px;cursor:pointer;display:flex;gap:.7rem;align-items:flex-start;font-weight:400}
+.tipo label:has(input:checked){border-color:var(--accent);background:var(--chip-bg)}
+.tipo input{accent-color:var(--accent);margin-top:.3rem;width:auto}
+.tipo b{display:block;font-size:.92rem}
+.tipo small{color:var(--muted);font-size:.78rem;line-height:1.4;display:block}
+.lr-dato{background:var(--price-bg);border-radius:12px;padding:.75rem .95rem;font-size:.88rem}
+.lr-dato small{display:block;color:var(--muted);font-size:.7rem;text-transform:uppercase}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .retos-grid,.steps{grid-template-columns:1fr 1fr}
+  .hero .container,.reserva-wrap,.ubi-grid,.carta-grid,.legal-layout{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-visual{order:-1}
+  .nav-links{display:none}
+  .toc{position:static}
+}
+@media (max-width:560px){
+  .retos-grid,.steps,.form,.footer-grid,.lr-grid,.tipo{grid-template-columns:1fr}
+  .hero-stats{gap:1.2rem}
+  .lr-form{padding:20px}
+}

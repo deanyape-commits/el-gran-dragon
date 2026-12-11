@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Admin — El Gran Dragón</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+:root{
+  --bg:#f5f3f1; --side:#141110; --side-text:#cfc6bf; --card:#fff; --border:#ece6e1;
+  --text:#231a14; --muted:#8a7d73; --accent:#ff7a00; --red:#e3161b;
+  --ok:#16a34a; --ok-bg:#dcfce7; --warn:#b45309; --warn-bg:#fef3c7; --bad:#dc2626; --bad-bg:#fee2e2; --info:#2563eb; --info-bg:#dbeafe;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+.display{font-family:'Bebas Neue';letter-spacing:.02em}
+
+/* ---------- Selector de pantallas (solo maqueta) ---------- */
+.mock-nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:999;background:#111;border-radius:999px;padding:6px;display:flex;gap:4px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.mock-nav button{border:0;background:transparent;color:#fff;padding:.5rem 1rem;border-radius:999px;font-weight:600;font-size:.8rem}
+.mock-nav button.active{background:var(--accent)}
+
+/* ---------- Login ---------- */
+#login{min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 70% 30%,rgba(255,90,0,.25),transparent 55%),#0e0c0b}
+.login-card{background:#1a1513;border:1px solid #2e2622;border-radius:24px;padding:40px;width:min(400px,92vw);color:#f4efe9;text-align:center}
+.login-card img{width:90px;height:90px;border-radius:50%;margin:0 auto 1rem;object-fit:cover}
+.login-card h1{font-size:2.2rem;line-height:1}
+.login-card p{color:#a89c92;margin:.3rem 0 1.6rem;font-size:.85rem}
+.login-card label{display:block;text-align:left;font-size:.78rem;font-weight:600;margin-bottom:.3rem}
+.login-card input{width:100%;padding:.8rem 1rem;border-radius:12px;border:1px solid #352b26;background:#100d0c;color:#fff;font:inherit;margin-bottom:1rem}
+.login-card .btn{width:100%;justify-content:center;margin-top:.4rem}
+
+/* ---------- Layout admin ---------- */
+#app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:var(--side);color:var(--side-text);padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:.7rem;padding:0 8px 22px;border-bottom:1px solid #2a2320;margin-bottom:12px}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.brand b{font-family:'Bebas Neue';font-size:1.5rem;color:var(--accent);line-height:1;display:block}
+.brand small{font-size:.7rem;color:#8a7d73}
+.menu-title{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:#6f635a;padding:14px 12px 6px}
+aside a{display:flex;align-items:center;gap:.75rem;padding:.7rem .9rem;border-radius:12px;cursor:pointer;font-weight:500;color:var(--side-text);text-decoration:none}
+aside a:hover{background:#1f1a17;color:#fff}
+aside a.active{background:linear-gradient(90deg,var(--red),var(--accent));color:#fff}
+aside a .count{margin-left:auto;background:var(--red);color:#fff;font-size:.7rem;font-weight:700;border-radius:999px;padding:.05rem .5rem}
+aside a.active .count{background:#fff;color:var(--red)}
+aside .user{margin-top:auto;display:flex;align-items:center;gap:.7rem;padding:12px;border-top:1px solid #2a2320}
+aside .user .av{width:36px;height:36px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:700}
+aside .user small{display:block;color:#6f635a;font-size:.72rem}
+
+main{padding:26px 34px 100px;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:1rem;flex-wrap:wrap}
+.topbar h1{font-family:'Bebas Neue';font-size:2.4rem;line-height:1}
+.topbar p{color:var(--muted);font-size:.85rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.65rem 1.2rem;border-radius:10px;font-weight:600;border:1px solid transparent;font-size:.85rem}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-light{background:#fff;border-color:var(--border);color:var(--text)}
+.btn-ok{background:var(--ok);color:#fff}
+.btn-bad{background:#fff;border-color:#fecaca;color:var(--bad)}
+.btn-sm{padding:.4rem .75rem;font-size:.78rem;border-radius:8px}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px}
+.card h3{font-size:1rem;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.card h3 a{font-size:.8rem;color:var(--accent);font-weight:600;text-decoration:none;cursor:pointer}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:.3rem}
+.kpi span{color:var(--muted);font-size:.8rem;font-weight:500}
+.kpi b{font-family:'Bebas Neue';font-size:2.4rem;line-height:1}
+.kpi small{font-size:.75rem;color:var(--ok);font-weight:600}
+.kpi.alert{border-color:#fdba74;background:#fff7ed}
+.kpi.alert b{color:var(--accent)}
+.grid-2{display:grid;grid-template-columns:1.6fr 1fr;gap:22px}
+
+/* Tablas */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:12px;border-bottom:1px solid var(--border);vertical-align:middle;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fcfaf8}
+.cli b{display:block;font-weight:600}
+.cli small{color:var(--muted)}
+.badge{display:inline-block;font-size:.72rem;font-weight:600;padding:.2rem .65rem;border-radius:999px}
+.b-pend{background:var(--warn-bg);color:var(--warn)}
+.b-conf{background:var(--ok-bg);color:var(--ok)}
+.b-rech{background:var(--bad-bg);color:var(--bad)}
+.b-comp{background:var(--info-bg);color:var(--info)}
+.b-gano{background:#fde68a;color:#92400e}
+.thumb{width:38px;height:38px;border-radius:8px;background:#eee;object-fit:cover;cursor:pointer;border:1px solid var(--border)}
+.actions{display:flex;gap:.4rem}
+
+/* Filtros */
+.filters{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.filters input,.filters select{padding:.6rem .9rem;border-radius:10px;border:1px solid var(--border);background:#fff;font:inherit;font-size:.85rem}
+.filters input{min-width:240px}
+.tabs{display:flex;gap:.3rem;background:#fff;border:1px solid var(--border);border-radius:12px;padding:4px}
+.tabs button{border:0;background:transparent;padding:.45rem .9rem;border-radius:8px;font-weight:600;font-size:.8rem;color:var(--muted)}
+.tabs button.active{background:var(--text);color:#fff}
+
+/* Agenda */
+.agenda{display:grid;gap:10px}
+.slot{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:#faf7f4}
+.slot .hora{font-family:'Bebas Neue';font-size:1.4rem;color:var(--accent);width:62px}
+.slot b{display:block;font-size:.85rem}
+.slot small{color:var(--muted);font-size:.75rem}
+.slot.vacio{opacity:.5}
+
+/* Retos */
+.retos-admin{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.reto-row{background:#fff;border:1px solid var(--border);border-radius:18px;display:grid;grid-template-columns:140px 1fr;overflow:hidden}
+.reto-row img{width:100%;height:100%;object-fit:cover}
+.reto-row .info{padding:18px;display:grid;gap:.7rem}
+.reto-row h4{font-family:'Bebas Neue';font-size:1.6rem;line-height:1;display:flex;justify-content:space-between;align-items:center}
+.datos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.datos div{background:#faf7f4;border-radius:10px;padding:.45rem .6rem}
+.datos small{display:block;color:var(--muted);font-size:.66rem;text-transform:uppercase}
+.datos b{font-size:.88rem}
+.switch{width:40px;height:22px;border-radius:999px;background:var(--ok);position:relative;display:inline-block;vertical-align:middle}
+.switch::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.switch.off{background:#d6d3d1}.switch.off::after{right:auto;left:3px}
+
+/* Form edición */
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.form-grid .full{grid-column:1/-1}
+.form-grid label{display:block;font-size:.78rem;font-weight:600;margin-bottom:.3rem}
+.form-grid input,.form-grid select,.form-grid textarea{width:100%;padding:.7rem .9rem;border-radius:10px;border:1px solid var(--border);font:inherit;font-size:.88rem;background:#fff}
+.form-grid textarea{min-height:90px;resize:vertical}
+.days{display:flex;gap:.4rem;flex-wrap:wrap}
+.days span{padding:.4rem .8rem;border-radius:8px;border:1px solid var(--border);font-weight:600;font-size:.8rem}
+.days span.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.dropzone{border:2px dashed var(--border);border-radius:14px;padding:20px;display:flex;gap:16px;align-items:center}
+.dropzone img{width:90px;height:90px;border-radius:10px;object-fit:cover}
+
+/* Modal */
+.overlay{position:fixed;inset:0;background:rgba(20,15,12,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.overlay.show{display:flex}
+.modal{background:#fff;border-radius:22px;width:min(860px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1.1fr}
+.modal .comp{background:#1a1513;display:grid;place-items:center;padding:20px}
+.modal .comp img{max-height:520px;border-radius:12px}
+.modal .det{padding:28px;display:grid;gap:14px;align-content:start}
+.modal .det h2{font-family:'Bebas Neue';font-size:2rem;line-height:1}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1rem;font-size:.88rem}
+.dl dt{color:var(--muted)}
+.dl dd{font-weight:600}
+.modal .note{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:12px;font-size:.8rem}
+.modal textarea{width:100%;border:1px solid var(--border);border-radius:10px;padding:.7rem;font:inherit;font-size:.85rem;min-height:70px}
+.modal .acts{display:flex;gap:.6rem;flex-wrap:wrap}
+.close{position:absolute;top:18px;right:22px;color:#fff;font-size:1.6rem;background:none;border:0}
+aside a i{font-size:1.2rem}
+.btn i{font-size:1.05rem}
+.kpi.alert.red{border-color:#fecaca;background:#fef2f2}
+.kpi.alert.red b{color:var(--bad)}
+.plazo{display:inline-flex;align-items:center;gap:.3rem;font-size:.75rem;font-weight:600}
+.plazo.urg{color:var(--bad)}.plazo.ok{color:var(--ok)}
+.reclamo-det{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:22px}
+.reclamo-det .bloque{background:#faf7f4;border-radius:12px;padding:14px;font-size:.88rem;margin-bottom:12px}
+.reclamo-det .bloque small{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.reclamo-det textarea{width:100%;min-height:150px;border:1px solid var(--border);border-radius:10px;padding:.8rem;font:inherit;font-size:.88rem}
+
+.view{display:none}.view.active{display:block}
+.mock-note{font-size:.75rem;color:var(--muted);font-style:italic;margin-top:14px}
+
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.grid-2,.retos-admin{grid-template-columns:1fr}}
+@media (max-width:800px){#app{grid-template-columns:1fr}aside{display:none}.modal{grid-template-columns:1fr}main{padding:20px 16px 100px}}
+</style>
+</head>
+<body>
+
+<div class="mock-nav">
+  <button data-screen="login">Login</button>
+  <button data-screen="app" class="active">Panel</button>
+</div>
+
+<!-- ======================= LOGIN ======================= -->
+<section id="login" style="display:none">
+  <div class="login-card">
+    <img src="img/logo.jpg" alt="">
+    <h1 class="display">Panel del Dragón</h1>
+    <p>Acceso solo para administradores</p>
+    <label>Correo</label><input placeholder="admin@elgrandragon.pe">
+    <label>Contraseña</label><input type="password" value="12345678">
+    <button class="btn btn-primary" onclick="show('app')">Ingresar</button>
+  </div>
+</section>
+
+<!-- ======================= APP ======================= -->
+<div id="app">
+  <aside>
+    <div class="brand"><img src="img/logo.jpg" alt=""><div><b>El Gran Dragón</b><small>Panel de administración</small></div></div>
+    <div class="menu-title">General</div>
+    <a data-view="dashboard" class="active"><i class="ti ti-layout-dashboard"></i> Resumen</a>
+    <a data-view="reservas"><i class="ti ti-calendar-event"></i> Reservas <span class="count">5</span></a>
+    <div class="menu-title">Contenido</div>
+    <a data-view="retos"><i class="ti ti-flame"></i> Retos</a>
+    <a data-view="editar"><i class="ti ti-pencil"></i> Editar reto</a>
+    <a data-view="carta"><i class="ti ti-tools-kitchen-2"></i> Carta</a>
+    <div class="menu-title">Atención</div>
+    <a data-view="reclamos"><i class="ti ti-book-2"></i> Reclamos <span class="count">1</span></a>
+    <div class="menu-title">Sistema</div>
+    <a data-view="config"><i class="ti ti-settings"></i> Configuración</a>
+    <div class="user"><div class="av">M</div><div>Mercedes<small>Administradora</small></div></div>
+  </aside>
+
+  <main>
+    <!-- ============ RESUMEN ============ -->
+    <div class="view active" id="v-dashboard">
+      <div class="topbar">
+        <div><h1>Resumen</h1><p>Jueves 10 de diciembre, 2026</p></div>
+        <a href="index.html" target="_blank" class="btn btn-light" style="text-decoration:none"><i class="ti ti-external-link"></i> Ver sitio web</a>
+      </div>
+      <div class="kpis">
+        <div class="kpi alert"><span>Por validar</span><b>5</b><small style="color:var(--warn)">Comprobantes pendientes</small></div>
+        <div class="kpi"><span>Retos hoy</span><b>7</b><small>3 confirmados para la tarde</small></div>
+        <div class="kpi"><span>Adelantos recibidos (mes)</span><b>S/ 2,340</b><small>+18% vs. noviembre</small></div>
+        <div class="kpi"><span>Ganadores (mes)</span><b>2</b><small style="color:var(--muted)">de 41 retos jugados</small></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Pendientes de validar <a data-goto="reservas">Ver todas →</a></h3>
+          <div class="table-wrap">
+          <table>
+            <thead><tr><th>Cliente</th><th>Reto</th><th>Fecha</th><th>Adelanto</th><th>Comprobante</th><th></th></tr></thead>
+            <tbody>
+              <tr><td class="cli"><b>Luis Ramírez Soto</b><small>987 654 321</small></td><td>Hamburguesa</td><td>Vie 11 · 4 PM</td><td>S/ 40</td><td><img class="thumb" src="img/horarios.jpeg" onclick="openModal()"></td><td class="actions"><button class="btn btn-ok btn-sm" title="Confirmar"><i class="ti ti-check"></i></button><button class="btn btn-bad btn-sm" title="Rechazar"><i class="ti ti-x"></i></button></td></tr>
+              <tr><td class="cli"><b>Andrea Torres</b><small>912 345 678</small></td><td>Alitas</td><td>Vie 11 · 6 PM</td><td>S/ 35</td><td><img class="thumb" src="img/horarios.jpeg" onclick="openModal()"></td><td class="actions"><button class="btn btn-ok btn-sm" title="Confirmar"><i class="ti ti-check"></i></button><button class="btn btn-bad btn-sm" title="Rechazar"><i class="ti ti-x"></i></button></td></tr>
+              <tr><td class="cli"><b>Grupo "Los Tragones"</b><small>956 111 222</small></td><td>Grupal (4)</td><td>Sáb 12 · 5 PM</td><td>S/ 60</td><td><img class="thumb" src="img/horarios.jpeg" onclick="openModal()"></td><td class="actions"><button class="btn btn-ok btn-sm" title="Confirmar"><i class="ti ti-check"></i></button><button class="btn btn-bad btn-sm" title="Rechazar"><i class="ti ti-x"></i></button></td></tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Agenda de hoy</h3>
+          <div class="agenda">
+            <div class="slot"><span class="hora">2 PM</span><div><b>Carlos Medina</b><small>Hamburguesa · Confirmado</small></div></div>
+            <div class="slot"><span class="hora">3 PM</span><div><b>Rosa & Pedro</b><small>Salchipapa (2) · Confirmado</small></div></div>
+            <div class="slot vacio"><span class="hora">4 PM</span><div><b>Libre</b><small>Sin reservas</small></div></div>
+            <div class="slot"><span class="hora">5 PM</span><div><b>Jorge Valdivia</b><small>Alitas · Pendiente</small></div></div>
+            <div class="slot"><span class="hora">7 PM</span><div><b>Equipo Fútbol 7</b><small>Grupal (4) · Confirmado</small></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ RESERVAS ============ -->
+    <div class="view" id="v-reservas">
+      <div class="topbar">
+        <div><h1>Reservas</h1><p>Valida comprobantes, confirma y registra resultados</p></div>
+        <div style="display:flex;gap:.5rem"><button class="btn btn-light"><i class="ti ti-file-spreadsheet"></i> Exportar Excel</button><button class="btn btn-primary"><i class="ti ti-plus"></i> Reserva manual</button></div>
+      </div>
+      <div class="filters">
+        <div class="tabs"><button class="active">Todas</button><button>Pendientes (5)</button><button>Confirmadas</button><button>Completadas</button><button>Rechazadas</button></div>
+        <input placeholder="Buscar por nombre o celular">
+        <select><option>Todos los retos</option><option>Hamburguesa</option><option>Alitas</option><option>Salchipapa (2)</option><option>Grupal</option></select>
+        <input type="date" style="min-width:auto">
+      </div>
+      <div class="card" style="padding:8px 8px">
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Cliente</th><th>Reto</th><th>Fecha y hora</th><th>Adelanto</th><th>Comprobante</th><th>Estado</th><th>Resultado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr><td>0142</td><td class="cli"><b>Luis Ramírez Soto</b><small>987 654 321</small></td><td>Hamburguesa Extrema</td><td>Vie 11 dic · 4:00 PM</td><td>S/ 40</td><td><img class="thumb" src="img/horarios.jpeg" onclick="openModal()"></td><td><span class="badge b-pend">Pendiente</span></td><td>—</td><td class="actions"><button class="btn btn-light btn-sm" onclick="openModal()">Revisar</button></td></tr>
+            <tr><td>0141</td><td class="cli"><b>Andrea Torres</b><small>912 345 678</small></td><td>Alitas Picantes</td><td>Vie 11 dic · 6:00 PM</td><td>S/ 35</td><td><img class="thumb" src="img/horarios.jpeg" onclick="openModal()"></td><td><span class="badge b-pend">Pendiente</span></td><td>—</td><td class="actions"><button class="btn btn-light btn-sm" onclick="openModal()">Revisar</button></td></tr>
+            <tr><td>0140</td><td class="cli"><b>Carlos Medina</b><small>945 222 333</small></td><td>Hamburguesa Extrema</td><td>Jue 10 dic · 2:00 PM</td><td>S/ 40</td><td><img class="thumb" src="img/horarios.jpeg"></td><td><span class="badge b-conf">Confirmada</span></td><td><button class="btn btn-light btn-sm">Registrar resultado</button></td><td class="actions"><button class="btn btn-light btn-sm"><i class="ti ti-brand-whatsapp"></i> WhatsApp</button></td></tr>
+            <tr><td>0138</td><td class="cli"><b>Rosa & Pedro Huamán</b><small>923 456 789</small></td><td>Salchipapa (2)</td><td>Jue 10 dic · 3:00 PM</td><td>S/ 60</td><td><img class="thumb" src="img/horarios.jpeg"></td><td><span class="badge b-conf">Confirmada</span></td><td><button class="btn btn-light btn-sm">Registrar resultado</button></td><td class="actions"><button class="btn btn-light btn-sm"><i class="ti ti-brand-whatsapp"></i> WhatsApp</button></td></tr>
+            <tr><td>0131</td><td class="cli"><b>Miguel Ángel Paz</b><small>998 765 432</small></td><td>Alitas Picantes</td><td>Dom 6 dic · 5:00 PM</td><td>S/ 35</td><td><img class="thumb" src="img/horarios.jpeg"></td><td><span class="badge b-comp">Completada</span></td><td><span class="badge b-gano"><i class="ti ti-trophy"></i> Ganó · 8:41</span></td><td class="actions"><button class="btn btn-light btn-sm">Ver</button></td></tr>
+            <tr><td>0129</td><td class="cli"><b>Diego Flores</b><small>934 567 890</small></td><td>Hamburguesa Extrema</td><td>Sáb 5 dic · 7:00 PM</td><td>S/ 40</td><td><img class="thumb" src="img/horarios.jpeg"></td><td><span class="badge b-comp">Completada</span></td><td><span class="badge b-rech">No logró · 12:00</span></td><td class="actions"><button class="btn btn-light btn-sm">Ver</button></td></tr>
+            <tr><td>0127</td><td class="cli"><b>Kevin Rojas</b><small>976 543 210</small></td><td>Grupal (3)</td><td>Sáb 5 dic · 4:00 PM</td><td>S/ 60</td><td><img class="thumb" src="img/horarios.jpeg"></td><td><span class="badge b-rech">Rechazada</span></td><td>—</td><td class="actions"><button class="btn btn-light btn-sm">Ver</button></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <p class="mock-note">Haz clic en "Revisar" o en una miniatura para ver el detalle con el comprobante.</p>
+    </div>
+
+    <!-- ============ RETOS ============ -->
+    <div class="view" id="v-retos">
+      <div class="topbar">
+        <div><h1>Retos</h1><p>Lo que edites aquí se actualiza en la web automáticamente</p></div>
+        <button class="btn btn-primary" data-goto="editar"><i class="ti ti-plus"></i> Nuevo reto</button>
+      </div>
+      <div class="retos-admin">
+        <div class="reto-row"><img src="img/reto-hamburguesa.jpeg" style="object-position:50% 58%"><div class="info"><h4>Hamburguesa Extrema <span class="switch"></span></h4><div class="datos"><div><small>Inscripción</small><b>S/ 80</b></div><div><small>Adelanto</small><b>S/ 40</b></div><div><small>Tiempo</small><b>10–12'</b></div><div><small>Premio</small><b>S/ 1,000</b></div></div><div class="actions"><button class="btn btn-light btn-sm" data-goto="editar"><i class="ti ti-pencil"></i> Editar</button><button class="btn btn-light btn-sm"><i class="ti ti-eye"></i> Ver en web</button></div></div></div>
+        <div class="reto-row"><img src="img/reto-alitas.jpeg" style="object-position:60% 55%"><div class="info"><h4>Alitas Picantes Extremo <span class="switch"></span></h4><div class="datos"><div><small>Inscripción</small><b>S/ 70</b></div><div><small>Adelanto</small><b>S/ 35</b></div><div><small>Tiempo</small><b>8–10'</b></div><div><small>Premio</small><b>S/ 1,000</b></div></div><div class="actions"><button class="btn btn-light btn-sm" data-goto="editar"><i class="ti ti-pencil"></i> Editar</button><button class="btn btn-light btn-sm"><i class="ti ti-eye"></i> Ver en web</button></div></div></div>
+        <div class="reto-row"><img src="img/reto-salchipapa.jpeg" style="object-position:50% 47%"><div class="info"><h4>Salchipapa Extrema (2) <span class="switch"></span></h4><div class="datos"><div><small>Inscripción</small><b>S/ 120</b></div><div><small>Adelanto</small><b>S/ 60</b></div><div><small>Tiempo</small><b>33+7'</b></div><div><small>Premio</small><b>S/ 2,000</b></div></div><div class="actions"><button class="btn btn-light btn-sm" data-goto="editar"><i class="ti ti-pencil"></i> Editar</button><button class="btn btn-light btn-sm"><i class="ti ti-eye"></i> Ver en web</button></div></div></div>
+        <div class="reto-row"><img src="img/reto-grupal.jpeg" style="object-position:50% 45%"><div class="info"><h4>Salchipapa Grupal <span class="switch off"></span></h4><div class="datos"><div><small>Inscripción</small><b>S/ 120</b></div><div><small>Adelanto</small><b>S/ 60</b></div><div><small>Tiempo</small><b>6–8'</b></div><div><small>Premio</small><b>S/ 2,000</b></div></div><div class="actions"><button class="btn btn-light btn-sm" data-goto="editar"><i class="ti ti-pencil"></i> Editar</button><button class="btn btn-light btn-sm"><i class="ti ti-eye"></i> Ver en web</button></div></div></div>
+      </div>
+      <p class="mock-note">El interruptor activa o desactiva el reto en la web (ejemplo: Salchipapa Grupal desactivado).</p>
+    </div>
+
+    <!-- ============ EDITAR RETO ============ -->
+    <div class="view" id="v-editar">
+      <div class="topbar">
+        <div><h1>Editar reto</h1><p>Hamburguesa Extrema</p></div>
+        <div style="display:flex;gap:.5rem"><button class="btn btn-light" data-goto="retos">Cancelar</button><button class="btn btn-primary">Guardar cambios</button></div>
+      </div>
+      <div class="card">
+        <div class="form-grid">
+          <div><label>Nombre del reto</label><input value="Hamburguesa Extrema"></div>
+          <div><label>Modalidad</label><select><option>Individual</option><option>Pareja (principal + comodín)</option><option>Grupal</option></select></div>
+          <div><label>Costo de inscripción (S/)</label><input value="80"></div>
+          <div><label>Adelanto para reservar (S/)</label><input value="40"></div>
+          <div><label>Tiempo límite</label><input value="10 a 12 minutos"></div>
+          <div><label>Premio (S/)</label><input value="1000"></div>
+          <div><label>Participantes</label><input value="1"></div>
+          <div><label>Etiqueta en la tarjeta</label><input value="Individual"></div>
+          <div class="full"><label>Descripción y reglas</label><textarea>Hamburguesa de varios pisos con pollo, hot dog, tocino, huevo y papas fritas. Debes terminar todo el plato dentro del tiempo límite. No se permite ayuda externa ni salir de la mesa.</textarea></div>
+          <div class="full"><label>Días disponibles</label><div class="days"><span>Lun</span><span>Mar</span><span>Mié</span><span class="on">Jue</span><span class="on">Vie</span><span class="on">Sáb</span><span class="on">Dom</span></div></div>
+          <div class="full"><label>Imagen del reto</label><div class="dropzone"><img src="img/reto-hamburguesa.jpeg"><div>Arrastra una nueva foto o <b style="color:var(--accent)">selecciona un archivo</b><br><small style="color:var(--muted)">Recomendado: foto del plato sin texto, mínimo 1200 px</small></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ CARTA ============ -->
+    <div class="view" id="v-carta">
+      <div class="topbar">
+        <div><h1>Carta</h1><p>Platos del menú normal del restaurante</p></div>
+        <div style="display:flex;gap:.5rem"><button class="btn btn-light">Categorías</button><button class="btn btn-primary"><i class="ti ti-plus"></i> Nuevo plato</button></div>
+      </div>
+      <div class="filters"><div class="tabs"><button class="active">Salchipapas</button><button>Hamburguesas</button><button>Alitas</button><button>Bebidas</button></div></div>
+      <div class="card" style="padding:8px">
+        <table>
+          <thead><tr><th>Plato</th><th>Descripción</th><th>Precio</th><th>Visible</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><b>Salchipapa clásica</b></td><td style="white-space:normal;color:var(--muted)">Papas fritas, hot dog y cremas de la casa.</td><td>S/ 00</td><td><span class="switch"></span></td><td class="actions"><button class="btn btn-light btn-sm" title="Editar"><i class="ti ti-pencil"></i></button><button class="btn btn-bad btn-sm" title="Eliminar"><i class="ti ti-trash"></i></button></td></tr>
+            <tr><td><b>Salchipapa especial</b></td><td style="white-space:normal;color:var(--muted)">Con huevo, chorizo y queso.</td><td>S/ 00</td><td><span class="switch"></span></td><td class="actions"><button class="btn btn-light btn-sm" title="Editar"><i class="ti ti-pencil"></i></button><button class="btn btn-bad btn-sm" title="Eliminar"><i class="ti ti-trash"></i></button></td></tr>
+            <tr><td><b>Salchibroaster</b></td><td style="white-space:normal;color:var(--muted)">Papas, salchicha y pollo broaster.</td><td>S/ 00</td><td><span class="switch off"></span></td><td class="actions"><button class="btn btn-light btn-sm" title="Editar"><i class="ti ti-pencil"></i></button><button class="btn btn-bad btn-sm" title="Eliminar"><i class="ti ti-trash"></i></button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mock-note">* Platos de ejemplo, pendientes de la carta real.</p>
+    </div>
+
+    <!-- ============ RECLAMOS ============ -->
+    <div class="view" id="v-reclamos">
+      <div class="topbar">
+        <div><h1>Libro de Reclamaciones</h1><p>Plazo legal de respuesta: 15 días hábiles desde la recepción</p></div>
+        <button class="btn btn-light"><i class="ti ti-file-spreadsheet"></i> Exportar registro</button>
+      </div>
+      <div class="kpis">
+        <div class="kpi alert red"><span>Sin responder</span><b>1</b><small style="color:var(--bad)">Vence en 3 días hábiles</small></div>
+        <div class="kpi"><span>Respondidos (mes)</span><b>2</b><small>Dentro del plazo</small></div>
+        <div class="kpi"><span>Reclamos</span><b>3</b><small style="color:var(--muted)">Sobre productos o servicios</small></div>
+        <div class="kpi"><span>Quejas</span><b>1</b><small style="color:var(--muted)">Sobre la atención</small></div>
+      </div>
+      <div class="card" style="padding:8px">
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>N.° hoja</th><th>Fecha</th><th>Consumidor</th><th>Tipo</th><th>Asunto</th><th>Estado</th><th>Plazo</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>2026-000014</td><td>04/12/2026</td><td class="cli"><b>Diego Flores</b><small>DNI 47852369</small></td><td>Reclamo</td><td>Reto Hamburguesa — tiempo del cronómetro</td><td><span class="badge b-pend">Pendiente</span></td><td><span class="plazo urg"><i class="ti ti-alarm"></i> 3 días hábiles</span></td><td><button class="btn btn-light btn-sm">Responder</button></td></tr>
+            <tr><td>2026-000013</td><td>28/11/2026</td><td class="cli"><b>Paola Gutiérrez</b><small>DNI 70125896</small></td><td>Queja</td><td>Demora en la atención en mesa</td><td><span class="badge b-conf">Respondido</span></td><td><span class="plazo ok"><i class="ti ti-circle-check"></i> En 4 días</span></td><td><button class="btn btn-light btn-sm">Ver</button></td></tr>
+            <tr><td>2026-000012</td><td>20/11/2026</td><td class="cli"><b>Jorge Valdivia</b><small>DNI 45698712</small></td><td>Reclamo</td><td>Devolución de adelanto por cancelación</td><td><span class="badge b-conf">Respondido</span></td><td><span class="plazo ok"><i class="ti ti-circle-check"></i> En 2 días</span></td><td><button class="btn btn-light btn-sm">Ver</button></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <div class="reclamo-det">
+        <div class="card">
+          <h3>Hoja N.° 2026-000014 · Reclamo <span class="badge b-pend">Pendiente</span></h3>
+          <div class="bloque"><small>Consumidor</small>Diego Flores · DNI 47852369 · 934 567 890 · diego@correo.com<br>Av. Ejemplo 123, [distrito]</div>
+          <div class="bloque"><small>Bien contratado</small>Servicio · Reto Hamburguesa Extrema del 05/12/2026 · Monto reclamado: S/ 80</div>
+          <div class="bloque"><small>Detalle</small>Considero que el cronómetro se inició antes de que me sirvieran el plato completo y me faltaron segundos para terminar.</div>
+          <div class="bloque"><small>Pedido</small>Que me permitan repetir el reto sin costo.</div>
+        </div>
+        <div class="card">
+          <h3>Respuesta del proveedor</h3>
+          <textarea placeholder="Observaciones y acciones adoptadas…"></textarea>
+          <p class="mock-note" style="margin:10px 0 14px">La respuesta se envía al correo del consumidor y queda registrada en la hoja.</p>
+          <button class="btn btn-primary"><i class="ti ti-send"></i> Enviar respuesta</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ CONFIGURACIÓN ============ -->
+    <div class="view" id="v-config">
+      <div class="topbar">
+        <div><h1>Configuración</h1><p>Datos generales que aparecen en la web</p></div>
+        <button class="btn btn-primary">Guardar</button>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Datos del negocio</h3>
+          <div class="form-grid">
+            <div><label>Razón social</label><input placeholder="Pendiente"></div>
+            <div><label>RUC</label><input placeholder="Pendiente"></div>
+            <div class="full"><label>Correo para reclamos y datos personales</label><input placeholder="Pendiente"></div>
+            <div><label>WhatsApp de reservas</label><input value="969 866 679"></div>
+            <div><label>Titular Yape / Plin</label><input value="Mercedes Jany Tingo"></div>
+            <div class="full"><label>Dirección</label><input placeholder="Pendiente"></div>
+            <div><label>Horario del restaurante</label><input placeholder="Pendiente"></div>
+            <div><label>Horario de retos</label><input value="2:00 PM – 8:00 PM"></div>
+            <div><label>Anticipación mínima</label><select><option>1 día</option><option>2 días</option></select></div>
+            <div><label>Cupos por hora</label><input value="2"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Redes sociales</h3>
+          <div class="form-grid">
+            <div class="full"><label>Facebook</label><input placeholder="https://facebook.com/..."></div>
+            <div class="full"><label>Instagram</label><input placeholder="https://instagram.com/..."></div>
+            <div class="full"><label>TikTok</label><input placeholder="https://tiktok.com/@..."></div>
+            <div class="full"><label>Link de Google Maps</label><input placeholder="https://maps.google.com/..."></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ============ MODAL DETALLE RESERVA ============ -->
+<div class="overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <button class="close" onclick="closeModal()"><i class="ti ti-x"></i></button>
+  <div class="modal">
+    <div class="comp"><img src="img/horarios.jpeg" alt="Comprobante"></div>
+    <div class="det">
+      <span class="badge b-pend" style="justify-self:start">Pendiente de validación</span>
+      <h2>Reserva #0142</h2>
+      <dl class="dl">
+        <dt>Cliente</dt><dd>Luis Ramírez Soto</dd>
+        <dt>Celular</dt><dd>987 654 321</dd>
+        <dt>DNI</dt><dd>45678912</dd>
+        <dt>Reto</dt><dd>Hamburguesa Extrema</dd>
+        <dt>Fecha</dt><dd>Viernes 11 dic · 4:00 PM</dd>
+        <dt>Adelanto</dt><dd>S/ 40 de S/ 80</dd>
+        <dt>Saldo en local</dt><dd>S/ 40</dd>
+        <dt>Enviada</dt><dd>Hoy, 10:24 AM</dd>
+      </dl>
+      <div class="note"><i class="ti ti-alert-triangle"></i> Revisa en tu app de Yape/Plin que el monto y el nombre coincidan antes de confirmar.</div>
+      <div><label style="font-size:.78rem;font-weight:600">Nota interna / motivo de rechazo</label><textarea placeholder="Opcional"></textarea></div>
+      <div class="acts">
+        <button class="btn btn-ok"><i class="ti ti-check"></i> Confirmar y avisar por WhatsApp</button>
+        <button class="btn btn-bad"><i class="ti ti-x"></i> Rechazar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function show(screen){
+    document.getElementById('login').style.display = screen==='login' ? 'grid' : 'none';
+    document.getElementById('app').style.display = screen==='app' ? 'grid' : 'none';
+    document.querySelectorAll('.mock-nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===screen));
+  }
+  document.querySelectorAll('.mock-nav button').forEach(b=>b.onclick=()=>show(b.dataset.screen));
+
+  function goView(v){
+    document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='v-'+v));
+    document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('active',a.dataset.view===v));
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('aside a').forEach(a=>a.onclick=()=>goView(a.dataset.view));
+  document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>goView(b.dataset.goto)));
+
+  function openModal(){document.getElementById('modal').classList.add('show')}
+  function closeModal(){document.getElementById('modal').classList.remove('show')}
+</script>
+</body>
+</html>
