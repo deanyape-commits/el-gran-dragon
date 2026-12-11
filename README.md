@@ -95,6 +95,27 @@ muchas reservas guardándose a la vez. Si el negocio crece mucho (cientos de usu
 5. `php artisan storage:link` y `php artisan optimize`.
 6. Registrar `https://tu-dominio.pe/sitemap.xml` en Google Search Console.
 
+### Instalar en Hostinger (hosting compartido)
+
+1. hPanel → **Avanzado → Configuración de PHP**: elegir PHP 8.2 o superior.
+2. hPanel → **Avanzado → Acceso SSH**: activar SSH y anotar host, puerto y usuario.
+3. Conectarse por SSH y ejecutar (cambia `tudominio.com`):
+
+   ```bash
+   cd ~/domains/tudominio.com
+   git clone https://github.com/deanyape-commits/el-gran-dragon.git app
+   bash app/scripts/instalar-hostinger.sh
+   ```
+
+4. Editar `app/.env`: `APP_URL=https://tudominio.com`, `ADMIN_PASSWORD`, y el correo
+   (hPanel → Emails → crear `reservas@tudominio.com`; SMTP: `MAIL_MAILER=smtp`, `MAIL_HOST=smtp.hostinger.com`,
+   `MAIL_PORT=465`, `MAIL_SCHEME=smtps`, `MAIL_USERNAME`/`MAIL_FROM_ADDRESS` = el correo, `MAIL_PASSWORD` = su contraseña).
+   Luego: `cd app && php artisan optimize`.
+5. hPanel → **Avanzado → Cron Jobs**: cada minuto, `cd /home/USUARIO/domains/tudominio.com/app && php artisan schedule:run`.
+6. hPanel → **Seguridad → SSL**: activar el certificado gratis y forzar HTTPS.
+
+Para publicar cambios hechos después: `git push` en tu PC y, por SSH, `bash ~/domains/tudominio.com/app/scripts/actualizar.sh`.
+
 ### Copias de seguridad
 
 - Automáticas a las 3:00 a. m. (necesita el cron del paso 3); se guardan las últimas 14 en `storage/app/respaldos`.
