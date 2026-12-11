@@ -1,0 +1,1 @@
+@include('errors.plantilla-simple', ['codigo' => 503, 'titulo' => 'Volvemos en unos minutos', 'texto' => 'Estamos mejorando la web. Vuelve en un momento; si quieres reservar ya, escríbenos por WhatsApp.'])
