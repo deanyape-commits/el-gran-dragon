@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
 # Instala El Gran Dragón en un hosting compartido de Hostinger (se ejecuta UNA vez, por SSH).
 #
-# Uso (desde la carpeta de tu dominio, p. ej. ~/domains/tudominio.com):
-#   git clone https://github.com/deanyape-commits/el-gran-dragon.git app
-#   bash app/scripts/instalar-hostinger.sh
+# Uso:
+#   cd ~ && git clone https://github.com/deanyape-commits/el-gran-dragon.git elgrandragon
+#   bash ~/elgrandragon/scripts/instalar-hostinger.sh tudominio.com
 #
-# Deja la web en ./app y hace que ./public_html apunte a ./app/public,
-# así nadie puede ver desde internet los archivos internos (.env, base de datos, etc.).
+# El código queda en ~/elgrandragon (fuera de la web) y ~/domains/<dominio>/public_html
+# apunta a ~/elgrandragon/public, así nadie puede ver desde internet .env, la base de datos, etc.
 set -euo pipefail
 
-DOMINIO_DIR="$(pwd)"
-APP_DIR="$DOMINIO_DIR/app"
+DOMINIO="${1:?Indica el dominio, p. ej.: bash instalar-hostinger.sh tudominio.com}"
+APP_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+WEB_DIR="$HOME/domains/$DOMINIO"
 
 cd "$APP_DIR"
 
@@ -19,40 +20,47 @@ php -r 'exit(version_compare(PHP_VERSION, "8.2.0", ">=") ? 0 : 1);' \
   || { echo "Se necesita PHP 8.2 o superior: cámbialo en hPanel → Avanzado → Configuración de PHP."; exit 1; }
 
 echo "==> Instalando dependencias"
-composer install --no-dev --optimize-autoloader --no-interaction
+# Hostinger desactiva proc_open: los scripts de Composer se ejecutan aparte con PHP.
+composer install --no-dev --optimize-autoloader --no-interaction --no-scripts
+php artisan package:discover
 
 if [ ! -f .env ]; then
   echo "==> Creando .env de producción"
   cp .env.example .env
   sed -i \
+    -e 's/^APP_NAME=.*/APP_NAME="El Gran Dragón"/' \
     -e 's/^APP_ENV=.*/APP_ENV=production/' \
     -e 's/^APP_DEBUG=.*/APP_DEBUG=false/' \
+    -e "s|^APP_URL=.*|APP_URL=https://$DOMINIO|" \
+    -e 's/^APP_LOCALE=.*/APP_LOCALE=es/' \
     -e 's/^LOG_LEVEL=.*/LOG_LEVEL=warning/' \
     .env
   grep -q '^SESSION_SECURE_COOKIE=' .env || echo 'SESSION_SECURE_COOKIE=true' >> .env
   php artisan key:generate --force
-  echo
-  echo "   IMPORTANTE: edita app/.env y completa APP_URL, el correo (MAIL_*) y ADMIN_PASSWORD."
-  echo
+  chmod 600 .env
 fi
 
 echo "==> Base de datos"
 mkdir -p database
 touch database/database.sqlite
-php artisan migrate --force --seed
+php artisan migrate --force
+# Si ADMIN_PASSWORD está vacía, el seeder genera una contraseña: se guarda en un archivo privado.
+php artisan db:seed --force | grep -i 'contraseña' | sed 's/.*: //' > "$HOME/clave-inicial-panel.txt" || true
+chmod 600 "$HOME/clave-inicial-panel.txt"
 
 echo "==> Enlace de archivos subidos"
-php artisan storage:link || true
+ln -sfn "$APP_DIR/storage/app/public" "$APP_DIR/public/storage"
 
 echo "==> Publicando la carpeta public/"
-if [ -d "$DOMINIO_DIR/public_html" ] && [ ! -L "$DOMINIO_DIR/public_html" ]; then
-  mv "$DOMINIO_DIR/public_html" "$DOMINIO_DIR/public_html.original-$(date +%Y%m%d%H%M%S)"
+if [ -d "$WEB_DIR/public_html" ] && [ ! -L "$WEB_DIR/public_html" ]; then
+  mv "$WEB_DIR/public_html" "$HOME/public_html.original-$DOMINIO"
 fi
-ln -sfn "$APP_DIR/public" "$DOMINIO_DIR/public_html"
+ln -sfn "$APP_DIR/public" "$WEB_DIR/public_html"
 
 php artisan optimize
 
 echo
 echo "Listo. Falta:"
-echo "  1. Completar app/.env (APP_URL, MAIL_*) y luego ejecutar: cd app && php artisan optimize"
-echo "  2. Crear el cron en hPanel (cada minuto): cd $APP_DIR && php artisan schedule:run"
+echo "  1. Completar el correo (MAIL_*) en $APP_DIR/.env y ejecutar: php artisan optimize"
+echo "  2. Cron en hPanel (cada hora): /usr/bin/php $APP_DIR/artisan schedule:run"
+echo "  3. Contraseña inicial del panel: $HOME/clave-inicial-panel.txt (cámbiala y borra el archivo)"

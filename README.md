@@ -102,19 +102,18 @@ muchas reservas guardándose a la vez. Si el negocio crece mucho (cientos de usu
 3. Conectarse por SSH y ejecutar (cambia `tudominio.com`):
 
    ```bash
-   cd ~/domains/tudominio.com
-   git clone https://github.com/deanyape-commits/el-gran-dragon.git app
-   bash app/scripts/instalar-hostinger.sh
+   cd ~ && git clone https://github.com/deanyape-commits/el-gran-dragon.git elgrandragon
+   bash ~/elgrandragon/scripts/instalar-hostinger.sh tudominio.com
    ```
 
-4. Editar `app/.env`: `APP_URL=https://tudominio.com`, `ADMIN_PASSWORD`, y el correo
+4. Editar `~/elgrandragon/.env` (el script ya pone `APP_URL`, producción y la clave) y completar el correo
    (hPanel → Emails → crear `reservas@tudominio.com`; SMTP: `MAIL_MAILER=smtp`, `MAIL_HOST=smtp.hostinger.com`,
    `MAIL_PORT=465`, `MAIL_SCHEME=smtps`, `MAIL_USERNAME`/`MAIL_FROM_ADDRESS` = el correo, `MAIL_PASSWORD` = su contraseña).
-   Luego: `cd app && php artisan optimize`.
-5. hPanel → **Avanzado → Cron Jobs**: cada minuto, `cd /home/USUARIO/domains/tudominio.com/app && php artisan schedule:run`.
+   Luego: `cd ~/elgrandragon && php artisan optimize`.
+5. hPanel → **Avanzado → Cron Jobs** (PHP, "Cada hora"): `elgrandragon/artisan schedule:run`.
 6. hPanel → **Seguridad → SSL**: activar el certificado gratis y forzar HTTPS.
 
-Para publicar cambios hechos después: `git push` en tu PC y, por SSH, `bash ~/domains/tudominio.com/app/scripts/actualizar.sh`.
+Para publicar cambios hechos después: `git push` en tu PC y, por SSH, `bash ~/elgrandragon/scripts/actualizar.sh`.
 
 ### Copias de seguridad
 
